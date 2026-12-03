@@ -31,7 +31,7 @@ async function share(pairs,label){
 }
 async function copy(t,b){try{await navigator.clipboard.writeText(t);}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
   b.textContent='✅ 복사됨';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 캡션 복사';b.classList.remove('ok')},2500);}
-fetch('list_31_60.json').then(r=>r.json()).then(d=>{items=d;
+fetch('list_31_60.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{items=d;
   const nf=d.reduce((a,x)=>a+x.files.length,0);
   document.getElementById('cnt').textContent=`게시물 ${d.length}개 · 파일 ${nf}개 (릴스 ${d.filter(x=>x.kind==='릴스').length} · 캐러셀 ${d.filter(x=>x.kind==='캐러셀').length})`;
   const L=document.getElementById('list');
