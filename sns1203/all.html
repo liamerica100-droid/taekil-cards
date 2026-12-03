@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>31~60번 한 번에 저장</title>
+<title>릴스 한 번에 저장</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#FBF4F2;color:#1E1A1A;padding:18px 16px 50px}
 h1{font-size:21px;margin:4px 0 6px}.sub{font-size:14px;color:#6B5F5C;margin-bottom:12px}
@@ -11,13 +11,13 @@ h1{font-size:21px;margin:4px 0 6px}.sub{font-size:14px;color:#6B5F5C;margin-bott
 .it img{width:54px;height:68px;object-fit:cover;border-radius:6px;flex:none}.it .t{flex:1;font-size:14px;line-height:1.35}.it b{color:#E8505B}
 .it .bs{display:flex;flex-direction:column;gap:6px;flex:none}.it button.cp{background:#2B2324;color:#fff}.it button.cp.ok{background:#3BA55C}.it button{border:0;border-radius:10px;background:#FDE7E8;color:#C9434E;font-weight:800;padding:10px 12px;font-size:14px}
 </style></head><body>
-<h1>📥 31~60번 한 번에 저장</h1>
+<h1>🎬 릴스 한 번에 저장</h1>
 <div class="sub" id="cnt">불러오는 중…</div>
-<button class="btn" id="all">📥 30개 전부 저장 (사진+영상)</button>
+<button class="btn" id="all">📥 릴스 전부 저장</button>
 <div class="bar"><i id="pg"></i></div>
-<div class="msg" id="m">공유 창에서 <b>'항목 N개 저장'</b>(아이폰) 또는 <b>'갤러리에 저장'</b>(갤럭시)을 고르세요. 파일 이름에 <b>올릴 번호</b>가 붙어 있어요(예: 31_R06).<br>노션 앱 안에서 안 되면 오른쪽 위 메뉴 → <b>Safari/크롬으로 열기</b>.</div>
-<a class="btn line" href="zip/31-60.zip">안 되면: 전체 압축 파일(zip, 26MB) 받기</a>
-<div class="msg">올릴 때 아래에서 <b>📋 캡션 복사</b> → 인스타 캡션 칸에 붙여넣기 👇 (저장이 무거우면 게시물별 📥 저장)</div>
+<div class="msg" id="m">공유 창에서 <b>'항목 N개 저장'</b>(아이폰) 또는 <b>'갤러리에 저장'</b>(갤럭시)을 고르세요. 파일 이름에 <b>올릴 번호</b>가 붙어 있어요(예: 33_R18).<br>노션 앱 안에서 안 되면 오른쪽 위 메뉴 → <b>Safari/크롬으로 열기</b>.</div>
+<a class="btn line" href="zip/reels.zip">안 되면: 릴스 압축 파일(zip, 7MB) 받기</a>
+<div class="msg">올릴 때 아래에서 <b>📋 캡션 복사</b> → 인스타 캡션 칸에 붙여넣기 👇 (저장이 안 되면 릴스별 📥 저장)</div>
 <div id="list"></div>
 <script>
 let items=[];const cache={};
@@ -31,9 +31,9 @@ async function share(pairs,label){
 }
 async function copy(t,b){try{await navigator.clipboard.writeText(t);}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
   b.textContent='✅ 복사됨';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 캡션 복사';b.classList.remove('ok')},2500);}
-fetch('list_31_60.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{items=d;
+fetch('list_31_60.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{d=d.filter(x=>x.kind==='릴스'&&x.n!==31);items=d;
   const nf=d.reduce((a,x)=>a+x.files.length,0);
-  document.getElementById('cnt').textContent=`게시물 ${d.length}개 · 파일 ${nf}개 (릴스 ${d.filter(x=>x.kind==='릴스').length} · 캐러셀 ${d.filter(x=>x.kind==='캐러셀').length})`;
+  document.getElementById('cnt').textContent=`릴스 ${d.length}개 (31번·캐러셀 제외)`;
   const L=document.getElementById('list');
   d.forEach(x=>{const el=document.createElement('div');el.className='it';
     const th=x.kind==='릴스'?`${x.id}_cover.jpg`:x.files[0][0];
@@ -41,5 +41,5 @@ fetch('list_31_60.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then
     el.querySelector('.sv').onclick=()=>share(x.files,x.n+'번');
     el.querySelector('.cp').onclick=e=>copy(x.caption,e.target);L.appendChild(el);});
 });
-document.getElementById('all').onclick=()=>share(items.flatMap(x=>x.files),'31~60번');
+document.getElementById('all').onclick=()=>share(items.flatMap(x=>x.files),'릴스');
 </script></body></html>
