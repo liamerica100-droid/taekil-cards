@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사진 한 번에 저장</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#FBF4F2;color:#1E1A1A;padding:18px 16px 40px}
+h1{font-size:20px;margin:4px 0 14px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:18px;font-size:19px;font-weight:800;background:#E8505B;color:#fff;margin:10px 0}
+.btn.sub{background:#fff;color:#E8505B;border:2px solid #E8505B;font-size:16px;padding:14px}
+.msg{font-size:14px;color:#6B5F5C;line-height:1.6;margin:8px 2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}.grid img{width:100%;border-radius:6px;display:block}
+</style></head><body>
+<h1 id="t">사진 불러오는 중…</h1>
+<button class="btn" id="save">📥 사진 전체 저장</button>
+<a class="btn sub" id="zip" style="text-align:center;text-decoration:none">안 되면: 압축 파일(zip)로 받기</a>
+<div class="msg" id="m">버튼을 누르고 공유 창에서 <b>'이미지 N개 저장'</b>(아이폰) 또는 <b>'갤러리/사진에 저장'</b>을 고르면 순서대로 저장돼요.<br>노션 앱 안에서 버튼이 안 먹으면 오른쪽 위 메뉴 → <b>Safari/크롬으로 열기</b> 후 눌러 주세요.</div>
+<div class="grid" id="g"></div>
+<script>
+const id=(new URLSearchParams(location.search).get('id')||'').replace(/[^A-Z0-9]/g,'');
+const N={C01:6,C02:6,C03:6,C04:6,C05:6,C06:6,C07:6,C08:6,C09:6,C10:6,C11:6,C12:6,C13:7,C14:7,C15:7,C16:7,C17:7,C18:7,C19:7,C20:7,C21:7,C22:7,C23:4,C24:4,C25:4,C26:4,C27:4,C28:4,C29:4,C30:3}[id]||0;
+const urls=[...Array(N)].map((_,i)=>`${id}/${String(i+1).padStart(2,'0')}.jpg`);
+document.getElementById('t').textContent=N?`${id} · 사진 ${N}장`:'잘못된 주소예요';
+document.getElementById('zip').href=`zip/${id}.zip`;
+const g=document.getElementById('g');urls.forEach(u=>{const im=new Image();im.src=u;g.appendChild(im)});
+let files=null;
+async function load(){files=await Promise.all(urls.map(async(u,i)=>new File([await (await fetch(u)).blob()],`${id}_${String(i+1).padStart(2,'0')}.jpg`,{type:'image/jpeg'})));}
+const ready=load();
+document.getElementById('save').onclick=async()=>{
+  const m=document.getElementById('m');
+  try{await ready;
+    if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files});return;}
+  }catch(e){if(e.name==='AbortError')return;}
+  // 공유 안 되는 브라우저: 한 장씩 내려받기
+  for(const f of files||[]){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,400));}
+  m.innerHTML='이 브라우저는 한 번에 저장을 지원하지 않아 한 장씩 내려받았어요. 안 보이면 Safari/크롬에서 열어 주세요.';
+};
+</script></body></html>
