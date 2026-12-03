@@ -1,0 +1,42 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31~60번 한 번에 저장</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#FBF4F2;color:#1E1A1A;padding:18px 16px 50px}
+h1{font-size:21px;margin:4px 0 6px}.sub{font-size:14px;color:#6B5F5C;margin-bottom:12px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:18px;font-size:19px;font-weight:800;background:#E8505B;color:#fff;margin:10px 0;text-align:center;text-decoration:none}
+.btn.line{background:#fff;color:#E8505B;border:2px solid #E8505B;font-size:16px;padding:13px}
+.bar{height:8px;background:#F3D6D2;border-radius:4px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;width:0;background:#E8505B;transition:width .2s}
+.msg{font-size:14px;color:#6B5F5C;line-height:1.6;margin:8px 2px}
+.it{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px;margin-top:8px}
+.it img{width:54px;height:68px;object-fit:cover;border-radius:6px;flex:none}.it .t{flex:1;font-size:14px;line-height:1.35}.it b{color:#E8505B}
+.it button{flex:none;border:0;border-radius:10px;background:#FDE7E8;color:#C9434E;font-weight:800;padding:10px 12px;font-size:14px}
+</style></head><body>
+<h1>📥 31~60번 한 번에 저장</h1>
+<div class="sub" id="cnt">불러오는 중…</div>
+<button class="btn" id="all">📥 30개 전부 저장 (사진+영상)</button>
+<div class="bar"><i id="pg"></i></div>
+<div class="msg" id="m">공유 창에서 <b>'항목 N개 저장'</b>(아이폰) 또는 <b>'갤러리에 저장'</b>(갤럭시)을 고르세요. 파일 이름에 <b>올릴 번호</b>가 붙어 있어요(예: 31_R06).<br>노션 앱 안에서 안 되면 오른쪽 위 메뉴 → <b>Safari/크롬으로 열기</b>.</div>
+<a class="btn line" href="zip/31-60.zip">안 되면: 전체 압축 파일(zip, 26MB) 받기</a>
+<div class="msg">한 번에 저장이 무거우면 아래에서 게시물별로 저장하세요 👇</div>
+<div id="list"></div>
+<script>
+let items=[];const cache={};
+async function get(src,name){if(!cache[name]){const b=await (await fetch(src)).blob();cache[name]=new File([b],name,{type:b.type||(name.endsWith('.mp4')?'video/mp4':'image/jpeg')});}return cache[name];}
+async function share(pairs,label){
+  const m=document.getElementById('m'),pg=document.getElementById('pg');let k=0;
+  const files=[];for(const [s,n] of pairs){files.push(await get(s,n));pg.style.width=(++k/pairs.length*100)+'%';}
+  try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:label});return;}}catch(e){if(e.name==='AbortError')return;}
+  for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,350));}
+  m.innerHTML='이 브라우저는 한 번에 저장을 지원하지 않아 하나씩 내려받았어요. Safari/크롬에서 열면 갤러리로 바로 저장돼요.';
+}
+fetch('list_31_60.json').then(r=>r.json()).then(d=>{items=d;
+  const nf=d.reduce((a,x)=>a+x.files.length,0);
+  document.getElementById('cnt').textContent=`게시물 ${d.length}개 · 파일 ${nf}개 (릴스 ${d.filter(x=>x.kind==='릴스').length} · 캐러셀 ${d.filter(x=>x.kind==='캐러셀').length})`;
+  const L=document.getElementById('list');
+  d.forEach(x=>{const el=document.createElement('div');el.className='it';
+    const th=x.kind==='릴스'?`${x.id}_cover.jpg`:x.files[0][0];
+    el.innerHTML=`<img src="${th}"><div class="t"><b>${x.n}번</b> · ${x.kind}${x.kind==='캐러셀'?' '+x.files.length+'장':''}<br>${x.title}</div><button>저장</button>`;
+    el.querySelector('button').onclick=()=>share(x.files,x.n+'번');L.appendChild(el);});
+});
+document.getElementById('all').onclick=()=>share(items.flatMap(x=>x.files),'31~60번');
+</script></body></html>
