@@ -15,8 +15,8 @@ h1{font-size:21px;margin:4px 0 6px}.sub{font-size:14px;color:#6B5F5C;margin-bott
 <div class="sub" id="cnt">불러오는 중…</div>
 <button class="btn" id="all">📥 릴스 전부 저장</button>
 <div class="bar"><i id="pg"></i></div>
-<div class="msg" id="m">공유 창에서 <b>'항목 N개 저장'</b>(아이폰) 또는 <b>'갤러리에 저장'</b>(갤럭시)을 고르세요. 파일 이름에 <b>올릴 번호</b>가 붙어 있어요(예: 33_R18).<br>노션 앱 안에서 안 되면 오른쪽 위 메뉴 → <b>Safari/크롬으로 열기</b>.</div>
-<a class="btn line" href="zip/reels.zip">안 되면: 릴스 압축 파일(zip, 7MB) 받기</a>
+<div class="msg" id="m">공유 창에서 <b>'항목 N개 저장'</b>(아이폰) 또는 <b>'갤러리에 저장'</b>(갤럭시)을 고르세요. 파일 이름에 <b>올릴 번호</b>가 붙어 있어요(예: 03_R02).<br>노션 앱 안에서 안 되면 오른쪽 위 메뉴 → <b>Safari/크롬으로 열기</b>.</div>
+<a class="btn line" href="zip/reels_2-60.zip">안 되면: 릴스 압축 파일(zip, 14MB) 받기</a>
 <div class="msg">올릴 때 아래에서 <b>📋 캡션 복사</b> → 인스타 캡션 칸에 붙여넣기 👇 (저장이 안 되면 릴스별 📥 저장)</div>
 <div id="list"></div>
 <script>
@@ -31,9 +31,9 @@ async function share(pairs,label){
 }
 async function copy(t,b){try{await navigator.clipboard.writeText(t);}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
   b.textContent='✅ 복사됨';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 캡션 복사';b.classList.remove('ok')},2500);}
-fetch('list_31_60.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{d=d.filter(x=>x.kind==='릴스'&&x.n!==31);items=d;
+fetch('list_reels.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{items=d;
   const nf=d.reduce((a,x)=>a+x.files.length,0);
-  document.getElementById('cnt').textContent=`릴스 ${d.length}개 (31번·캐러셀 제외)`;
+  document.getElementById('cnt').textContent=`2~60번 중 릴스 ${d.length}개 (1번·캐러셀 제외)`;
   const L=document.getElementById('list');
   d.forEach(x=>{const el=document.createElement('div');el.className='it';
     const th=x.kind==='릴스'?`${x.id}_cover.jpg`:x.files[0][0];
