@@ -24,8 +24,11 @@ h1{font-size:21px;margin:4px 0 6px}.sub{font-size:14px;color:#6B5F5C;margin-bott
 <script>
 let items=[],meta={};const cache={};const AND=/Android/i.test(navigator.userAgent);if(AND){document.documentElement.classList.add('and');
 const U=location.href.split('#')[0];
-if(/KAKAOTALK/i.test(navigator.userAgent)){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(U);}
-addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('chr');c.style.display='block';c.href='intent://'+U.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';});}
+const U2=U+(U.includes('?')?'&':'?')+'c=1';
+if(!/[?&]c=1/.test(U)){ // 앱 안 창(커스텀 탭·카톡 등)은 다운로드가 막혀서 처음 열 때 크롬 앱으로 넘김
+  if(/KAKAOTALK/i.test(navigator.userAgent))location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(U2);
+  else location.href='intent://'+U2.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(U2)+';end';}
+addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('chr');c.style.display='block';c.href='intent://'+U2.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';});}
 const KEY='done:'+location.pathname;
 function loadDone(){try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(_){return new Set()}}
 function saveDone(s){try{localStorage.setItem(KEY,JSON.stringify([...s]))}catch(_){}}
