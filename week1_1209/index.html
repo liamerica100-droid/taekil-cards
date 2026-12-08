@@ -29,6 +29,8 @@ const done=loadDone();
 async function get(src,name){if(!cache[name]){const b=await (await fetch(src)).blob();cache[name]=new File([b],name,{type:b.type||(name.endsWith('.mp4')?'video/mp4':'image/jpeg')});}return cache[name];}
 async function share(pairs,label){
   const m=document.getElementById('m'),pg=document.getElementById('pg');let k=0;
+  if(AND){for(const [s,n] of pairs){const a=document.createElement('a');a.href=s;a.download=n;document.body.appendChild(a);a.click();a.remove();pg.style.width=(++k/pairs.length*100)+'%';await new Promise(r=>setTimeout(r,900));}
+    m.innerHTML='✅ 저장했어요! <b>갤러리 → Download(다운로드) 앨범</b>에 있어요. 크롬이 <b>여러 파일 다운로드</b>를 물어보면 <b>허용</b>을 눌러 주세요.';return;}
   const files=[];for(const [s,n] of pairs){files.push(await get(s,n));pg.style.width=(++k/pairs.length*100)+'%';}
   if(!AND){try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:label});return;}}catch(e){if(e.name==='AbortError')return;}}
   for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,700));}
