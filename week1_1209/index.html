@@ -11,7 +11,7 @@ h1{font-size:21px;margin:4px 0 6px}.sub{font-size:14px;color:#6B5F5C;margin-bott
 .it input{flex:none;width:26px;height:26px;accent-color:#E8505B;margin:0 2px}
 .it img{width:54px;height:68px;object-fit:cover;border-radius:6px;flex:none}.it .t{flex:1;font-size:14px;line-height:1.35}.it b{color:#E8505B}
 .it .bs{display:flex;flex-direction:column;gap:6px;flex:none}.it button.cp{background:#2B2324;color:#fff}.it button.cp.ok{background:#3BA55C}.it button{border:0;border-radius:10px;background:#FDE7E8;color:#C9434E;font-weight:800;padding:10px 12px;font-size:14px}
-.and{display:none}html.and .and{display:inline}html.and .ios{display:none}</style></head><body>
+.and{display:none}html.isand .and{display:inline}html.isand .ios{display:none}</style></head><body>
 <h1 id="h">🎬 릴스 한 번에 저장</h1>
 <div class="sub" id="cnt">불러오는 중…</div>
 <a class="btn line and" id="chr" href="#" style="display:none">📲 크롬 앱에서 열기 (저장이 안 될 때)</a>
@@ -22,7 +22,7 @@ h1{font-size:21px;margin:4px 0 6px}.sub{font-size:14px;color:#6B5F5C;margin-bott
 <div class="msg">올릴 때 아래에서 <b>📋 캡션 복사</b> → 인스타 캡션 칸에 붙여넣기 👇 올린 건 <b>체크</b>하면 사라져요.</div>
 <div id="list"></div>
 <script>
-let items=[],meta={};const cache={};const AND=/Android/i.test(navigator.userAgent);if(AND){document.documentElement.classList.add('and');
+let items=[],meta={};const cache={};const AND=/Android/i.test(navigator.userAgent);if(AND){document.documentElement.classList.add('isand');
 const U=location.href.split('#')[0];
 const U2=U+(U.includes('?')?'&':'?')+'c=1';
 // 자동 이동은 하얀 화면 원인이라 뺌(12/9). 크롬 열기는 버튼으로만.
