@@ -11,22 +11,17 @@ h1{font-size:21px;margin:4px 0 6px}.sub{font-size:14px;color:#6B5F5C;margin-bott
 .it input{flex:none;width:26px;height:26px;accent-color:#E8505B;margin:0 2px}
 .it img{width:54px;height:68px;object-fit:cover;border-radius:6px;flex:none}.it .t{flex:1;font-size:14px;line-height:1.35}.it b{color:#E8505B}
 .it .bs{display:flex;flex-direction:column;gap:6px;flex:none}.it button.cp{background:#2B2324;color:#fff}.it button.cp.ok{background:#3BA55C}.it button{border:0;border-radius:10px;background:#FDE7E8;color:#C9434E;font-weight:800;padding:10px 12px;font-size:14px}
-.and{display:none}html.isand .and{display:inline}html.isand .ios{display:none}</style></head><body>
+</style></head><body>
 <h1 id="h">🎬 릴스 한 번에 저장</h1>
 <div class="sub" id="cnt">불러오는 중…</div>
-<a class="btn line and" id="chr" href="#" style="display:none">📲 크롬 앱에서 열기 (저장이 안 될 때)</a>
 <button class="btn" id="all">📥 전부 저장</button>
 <div class="bar"><i id="pg"></i></div>
-<div class="msg" id="m"><span class="ios">공유 창에서 <b>'항목 N개 저장'</b>(아이폰) 또는 <b>'갤러리에 저장'</b>(갤럭시)을 고르세요. 파일 이름에 <b>올릴 번호</b>가 붙어 있어요.<br>노션 앱 안에서 안 되면 오른쪽 위 메뉴 → <b>Safari/크롬으로 열기</b>.</span><span class="and">저장 누르면 <b>갤러리 → Download 앨범</b>에 바로 들어가요. 처음 한 번은 크롬 '여러 파일 다운로드'를 <b>허용</b>해 주세요. 카톡·인스타 안에서 열었으면 오른쪽 위 ⋮ → <b>다른 브라우저로 열기</b>.</span></div>
+<div class="msg" id="m">공유 창에서 <b>'항목 N개 저장'</b>(아이폰) 또는 <b>'갤러리에 저장'</b>(갤럭시)을 고르세요. 파일 이름에 <b>올릴 번호</b>가 붙어 있어요.<br>노션 앱 안에서 안 되면 오른쪽 위 메뉴 → <b>Safari/크롬으로 열기</b>.</div>
 <a class="btn line" id="zip" href="#">안 되면: 압축 파일(zip) 받기</a>
 <div class="msg">올릴 때 아래에서 <b>📋 캡션 복사</b> → 인스타 캡션 칸에 붙여넣기 👇 올린 건 <b>체크</b>하면 사라져요.</div>
 <div id="list"></div>
 <script>
-let items=[],meta={};const cache={};const AND=/Android/i.test(navigator.userAgent);if(AND){document.documentElement.classList.add('isand');
-const U=location.href.split('#')[0];
-const U2=U+(U.includes('?')?'&':'?')+'c=1';
-// 자동 이동은 하얀 화면 원인이라 뺌(12/9). 크롬 열기는 버튼으로만.
-addEventListener('DOMContentLoaded',()=>{const c=document.getElementById('chr');c.style.display='block';c.href='intent://'+U2.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';});}
+let items=[],meta={};const cache={};
 const KEY='done:'+location.pathname;
 function loadDone(){try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(_){return new Set()}}
 function saveDone(s){try{localStorage.setItem(KEY,JSON.stringify([...s]))}catch(_){}}
@@ -34,13 +29,11 @@ const done=loadDone();
 async function get(src,name){if(!cache[name]){const b=await (await fetch(src)).blob();cache[name]=new File([b],name,{type:b.type||(name.endsWith('.mp4')?'video/mp4':'image/jpeg')});}return cache[name];}
 async function share(pairs,label){
   const m=document.getElementById('m'),pg=document.getElementById('pg');let k=0;
-  if(AND){m.innerHTML='⏳ 받는 중… 잠시만요';for(const [s,n] of pairs){let f;try{f=await get(s,n);}catch(e){m.innerHTML='❌ 받기 실패 — 아래 <b>크롬 앱에서 열기</b>를 눌러 주세요';return;}
-      const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;document.body.appendChild(a);a.click();a.remove();pg.style.width=(++k/pairs.length*100)+'%';await new Promise(r=>setTimeout(r,800));}
-    m.innerHTML='✅ 저장했어요! <b>갤러리 → Download(다운로드) 앨범</b>에 있어요. 안 보이면 아래 <b>크롬 앱에서 열기</b>로 다시 해 주세요.';return;}
   const files=[];for(const [s,n] of pairs){files.push(await get(s,n));pg.style.width=(++k/pairs.length*100)+'%';}
+  const AND=/Android/i.test(navigator.userAgent);
   if(!AND){try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:label});return;}}catch(e){if(e.name==='AbortError')return;}}
-  for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,700));}
-  m.innerHTML=AND?'✅ 저장했어요! <b>갤러리 → Download(다운로드) 앨범</b>에 있어요. 처음 한 번은 크롬이 <b>\'여러 파일 다운로드 허용\'</b>을 물어보면 허용을 눌러 주세요.':'하나씩 내려받았어요. Safari에서 열면 사진 앱으로 바로 저장돼요.';
+  for(const f of files){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,350));}
+  m.innerHTML=AND?'✅ 저장했어요! 갤러리 → 앨범 → <b>Download</b>에 있어요.':'이 브라우저는 한 번에 저장을 지원하지 않아 하나씩 내려받았어요. Safari/크롬에서 열면 갤러리로 바로 저장돼요.';
 }
 async function copy(t,b){try{await navigator.clipboard.writeText(t);}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
   b.textContent='✅ 복사됨';b.classList.add('ok');setTimeout(()=>{b.textContent='📋 캡션 복사';b.classList.remove('ok')},2500);}
