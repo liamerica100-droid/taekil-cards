@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>백년택일 릴스 28편</title>
+<meta name="description" content="백년택일 릴스 28편 · 캡션 복사와 영상 다운로드">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1E1B16">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="백년릴스">
+<style>
+  :root {
+    --bg: #F6F1E7;
+    --card: #FFFDF8;
+    --card-border: #E5DEC9;
+    --ink: #1E1B16;
+    --muted: #6E6557;
+    --accent: #8B5E34;
+    --accent-soft: #EFE5D5;
+    --btn-left-bg: #EFE5D5;
+    --btn-left-ink: #3E2A16;
+    --btn-right-bg: #1E1B16;
+    --btn-right-ink: #FFFDF8;
+    --ok-bg: #2F6F4E;
+    --ok-ink: #FFFFFF;
+    --chip-bg: #F0EAE0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161411;
+      --card: #211E19;
+      --card-border: #353028;
+      --ink: #F3EDE2;
+      --muted: #A79E8F;
+      --accent: #D4A373;
+      --accent-soft: #2E2720;
+      --btn-left-bg: #2E2720;
+      --btn-left-ink: #F3EDE2;
+      --btn-right-bg: #D4A373;
+      --btn-right-ink: #161411;
+      --ok-bg: #3D8B63;
+      --ok-ink: #FFFFFF;
+      --chip-bg: #2A2620;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 16px 24px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  h1 {
+    margin: 0;
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .progress-pill {
+    background: var(--accent-soft);
+    color: var(--btn-left-ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+  }
+  .filter-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .filter-btn.active {
+    background: var(--btn-right-bg);
+    color: var(--btn-right-ink);
+    border-color: var(--btn-right-bg);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .card.is-done {
+    opacity: 0.68;
+  }
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .meta-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ep-badge {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .axis-badge {
+    background: var(--chip-bg);
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .done-btn {
+    border: 1px solid var(--card-border);
+    background: transparent;
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .done-btn.checked {
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+    border-color: var(--ok-bg);
+  }
+  .topic {
+    margin: 0;
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .caption-box {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+    white-space: pre-line;
+    max-height: 84px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .caption-box.expanded {
+    max-height: none;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .btn {
+    border: 0;
+    border-radius: 11px;
+    padding: 12px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: transform 0.08s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-left {
+    background: var(--btn-left-bg);
+    color: var(--btn-left-ink);
+  }
+  .btn-right {
+    background: var(--btn-right-bg);
+    color: var(--btn-right-ink);
+  }
+  .btn.flash-ok {
+    background: var(--ok-bg) !important;
+    color: var(--ok-ink) !important;
+  }
+  .yt-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .yt-chip {
+    border: 1px solid var(--card-border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>백년택일 릴스 28편</h1>
+      <p class="sub">12/15(화) ~ 12/28(월) · 왼쪽 캡션 복사, 오른쪽 영상 다운</p>
+    </div>
+    <div class="progress-pill" id="progressPill">업로드 0 / 28</div>
+  </header>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">전체 28</button>
+    <button class="filter-btn" data-filter="w1">1주차 (12/15~21)</button>
+    <button class="filter-btn" data-filter="w2">2주차 (12/22~28)</button>
+    <button class="filter-btn" data-filter="todo">미완료</button>
+    <button class="filter-btn" data-filter="done">완료</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+const EPISODES = [
+  {
+    "num": 1,
+    "ep": "EP01",
+    "week": 1,
+    "date": "12-15 (화)",
+    "time": "07:30",
+    "axis": "표형",
+    "topic": "2027년 상반기 주말 손 없는 날 8일",
+    "yt_a": "2027년 결혼 날짜, 상반기 주말 8일 총정리",
+    "yt_b": "2027 상반기 결혼, 좋은 주말은 8일뿐",
+    "ig_first": "2027년 상반기, 주말 좋은 날은 8일입니다. 예식장 잡기 전에 저장해두세요.",
+    "ig_caption": "2027년 상반기, 주말 좋은 날은 8일입니다. 예식장 잡기 전에 저장해두세요.\n\n2027년 상반기, 주말 손 없는 날은 여덟 번입니다. 1월 16·17일, 2월 6일, 3월 7·27일, 4월 25일, 5월 15일, 6월 13일. 음력 끝자리가 9와 0인 날을 손 없는 날이라 부르는데, 그중 토·일요일만 골랐습니다. 2월 6일은 설 전날이라 후보에서 빼는 게 좋습니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#결혼날짜 #2027결혼 #손없는날 #결혼준비 #예비부부 #백년택일",
+    "hashtags": "#결혼날짜 #2027결혼 #손없는날 #결혼준비 #예비부부 #백년택일",
+    "video": "videos/EP01_reel.mp4",
+    "filename": "EP01_reel.mp4"
+  },
+  {
+    "num": 2,
+    "ep": "EP02",
+    "week": 1,
+    "date": "12-15 (화)",
+    "time": "19:30",
+    "axis": "실수/체크",
+    "topic": "날짜보다 예식장이 먼저",
+    "yt_a": "결혼 날짜 정하는 순서, 예식장보다 먼저 할 것",
+    "yt_b": "날짜부터 정하면 예식장에서 되돌아옵니다",
+    "ig_first": "날짜부터 정하면 예식장에서 되돌아옵니다. 순서만 바꿔도 두 달이 줄어요.",
+    "ig_caption": "날짜부터 정하면 예식장에서 되돌아옵니다. 순서만 바꿔도 두 달이 줄어요.\n\n결혼 날짜를 먼저 정하고 예식장을 알아보면, 원하는 날에 자리가 없어서 다시 돌아오는 일이 생깁니다. 순서는 이렇습니다. 예산과 하객 수를 먼저 정하고, 예식장 세 곳의 잔여일을 확인하고, 그다음에 사주와 택일로 후보 세 개를 좁힙니다. 날짜는 예식장이 정하는 경우가 많습니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#결혼준비 #웨딩홀 #예식장 #결혼날짜 #예비부부 #백년택일 #웨딩플래닝",
+    "hashtags": "#결혼준비 #웨딩홀 #예식장 #결혼날짜 #예비부부 #백년택일 #웨딩플래닝",
+    "video": "videos/EP02_reel.mp4",
+    "filename": "EP02_reel.mp4"
+  },
+  {
+    "num": 3,
+    "ep": "EP03",
+    "week": 1,
+    "date": "12-16 (수)",
+    "time": "07:30",
+    "axis": "표형",
+    "topic": "2027년 하반기 주말 손 없는 날 9일",
+    "yt_a": "2027년 하반기 결혼 날짜, 주말 9일 정리",
+    "yt_b": "2027 하반기, 주말 좋은 날은 9일입니다",
+    "ig_first": "2027년 하반기 주말 좋은 날 9일. 상반기와 함께 저장해두세요.",
+    "ig_caption": "2027년 하반기 주말 좋은 날 9일. 상반기와 함께 저장해두세요.\n\n2027년 하반기, 주말 손 없는 날은 아홉 번입니다. 7월 3일, 8월 1일과 21일, 9월 19일, 10월 9일, 11월 6·7·27일, 12월 26일입니다. 8월 1일은 휴가철, 12월 26일은 성탄 연휴라 후보에서 빼도 됩니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#결혼날짜 #2027결혼 #손없는날 #결혼준비 #웨딩 #백년택일",
+    "hashtags": "#결혼날짜 #2027결혼 #손없는날 #결혼준비 #웨딩 #백년택일",
+    "video": "videos/EP03_reel.mp4",
+    "filename": "EP03_reel.mp4"
+  },
+  {
+    "num": 4,
+    "ep": "EP04",
+    "week": 1,
+    "date": "12-16 (수)",
+    "time": "19:30",
+    "axis": "오해/반박",
+    "topic": "손 없는 날이면 다 좋은 날일까",
+    "yt_a": "손 없는 날이면 다 좋은 날일까요?",
+    "yt_b": "손 없는 날의 뜻과 한계",
+    "ig_first": "'손 없는 날'이면 다 좋은 날일까요. 표를 쓰는 올바른 방법.",
+    "ig_caption": "'손 없는 날'이면 다 좋은 날일까요. 표를 쓰는 올바른 방법.\n\n손 없는 날은 음력 끝자리가 9나 0인 날을 말합니다. 귀신이 없다는 옛이야기에서 온 이름이지, 그날이 무조건 좋다는 뜻은 아닙니다. 행사 종류가 다르면 기준도 다르고, 두 사람 사주에 따라 같은 날도 답이 달라집니다. 그래서 이 표는 후보를 줄이는 데까지만 쓰는 게 맞습니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#손없는날 #택일 #사주 #결혼날짜 #결혼준비 #백년택일",
+    "hashtags": "#손없는날 #택일 #사주 #결혼날짜 #결혼준비 #백년택일",
+    "video": "videos/EP04_reel.mp4",
+    "filename": "EP04_reel.mp4"
+  },
+  {
+    "num": 5,
+    "ep": "EP05",
+    "week": 1,
+    "date": "12-17 (목)",
+    "time": "07:30",
+    "axis": "표형",
+    "topic": "내 띠에 부딪히는 2027년 주말 (12띠 표)",
+    "yt_a": "2027년, 내 띠에 부딪히는 주말 날짜표",
+    "yt_b": "2027 결혼, 띠별로 피할 주말 총정리",
+    "ig_first": "내 띠에 부딪히는 2027년 주말. 본인 줄만 저장하세요.",
+    "ig_caption": "내 띠에 부딪히는 2027년 주말. 본인 줄만 저장하세요.\n\n태어난 해의 띠와 정반대되는 날을 충이라 합니다. 2027년 주말 손 없는 날 열일곱 번을 띠별로 나눴습니다. 쥐띠는 5월 15일, 소띠는 1월 16일과 7월 3일, 호랑이띠는 1월 17일과 8월 21일입니다. 본인 띠 줄만 저장해두세요.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#띠별운세 #2027결혼 #결혼날짜 #손없는날 #사주 #결혼준비 #백년택일",
+    "hashtags": "#띠별운세 #2027결혼 #결혼날짜 #손없는날 #사주 #결혼준비 #백년택일",
+    "video": "videos/EP05_reel.mp4",
+    "filename": "EP05_reel.mp4"
+  },
+  {
+    "num": 6,
+    "ep": "EP06",
+    "week": 1,
+    "date": "12-17 (목)",
+    "time": "19:30",
+    "axis": "Q&A",
+    "topic": "생년월일, 양력인지 음력인지",
+    "yt_a": "사주 상담 전에 꼭 확인할 것, 양력과 음력",
+    "yt_b": "생년월일 양력 음력, 이거 틀리면 날짜가 달라집니다",
+    "ig_first": "생년월일, 양력인지 음력인지 확인하셨나요? 이 한 가지가 날짜를 바꿉니다.",
+    "ig_caption": "생년월일, 양력인지 음력인지 확인하셨나요? 이 한 가지가 날짜를 바꿉니다.\n\n생년월일을 말할 때 양력인지 음력인지에 따라 날짜가 통째로 달라집니다. 부모님이 주신 생일은 음력인 경우가 많으니 한 번 확인해 보세요. 2027년은 윤달이 없어서 계산이 단순합니다. 태어난 시각까지 있으면 더 정확합니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#사주 #음력 #양력 #생년월일 #택일 #결혼준비 #백년택일",
+    "hashtags": "#사주 #음력 #양력 #생년월일 #택일 #결혼준비 #백년택일",
+    "video": "videos/EP06_reel.mp4",
+    "filename": "EP06_reel.mp4"
+  },
+  {
+    "num": 7,
+    "ep": "EP07",
+    "week": 1,
+    "date": "12-18 (금)",
+    "time": "07:30",
+    "axis": "표형",
+    "topic": "주말이 하루뿐인 달 8번, 5월·10월",
+    "yt_a": "2027년 5월·10월 결혼, 주말은 하루뿐입니다",
+    "yt_b": "2027년 주말이 하루뿐인 달 8개",
+    "ig_first": "2027년 5월과 10월, 주말 좋은 날은 하루뿐입니다.",
+    "ig_caption": "2027년 5월과 10월, 주말 좋은 날은 하루뿐입니다.\n\n2027년에는 주말 손 없는 날이 하루뿐인 달이 여덟 번입니다. 2월, 4월, 5월, 6월, 7월, 9월, 10월, 12월입니다. 이 중 5월과 10월은 예식이 가장 몰리는 달이라, 그 하루는 더 빨리 닫힙니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#2027결혼 #결혼날짜 #5월결혼 #10월결혼 #웨딩홀 #웨딩 #백년택일",
+    "hashtags": "#2027결혼 #결혼날짜 #5월결혼 #10월결혼 #웨딩홀 #웨딩 #백년택일",
+    "video": "videos/EP07_reel.mp4",
+    "filename": "EP07_reel.mp4"
+  },
+  {
+    "num": 8,
+    "ep": "EP08",
+    "week": 1,
+    "date": "12-18 (금)",
+    "time": "19:30",
+    "axis": "실수/체크",
+    "topic": "가계약금 넣기 전에 확인할 3가지",
+    "yt_a": "예식장 가계약 전 확인 3가지",
+    "yt_b": "가계약금 넣기 전에 이 셋만 물어보세요",
+    "ig_first": "가계약금 넣기 전에. 이 세 가지만 물어보세요.",
+    "ig_caption": "가계약금 넣기 전에. 이 세 가지만 물어보세요.\n\n가계약금을 넣기 전에 세 가지만 확인하세요. 첫째, 날짜를 며칠까지 잡아주는지. 둘째, 최소 보증 인원을 못 채우면 얼마를 내는지. 셋째, 날짜를 바꿀 수 있는 횟수와 위약금입니다. 이 세 가지는 계약 후에 바뀌지 않습니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#웨딩홀 #예식장계약 #결혼준비 #가계약 #예비부부 #백년택일",
+    "hashtags": "#웨딩홀 #예식장계약 #결혼준비 #가계약 #예비부부 #백년택일",
+    "video": "videos/EP08_reel.mp4",
+    "filename": "EP08_reel.mp4"
+  },
+  {
+    "num": 9,
+    "ep": "EP09",
+    "week": 1,
+    "date": "12-19 (토)",
+    "time": "07:30",
+    "axis": "표형",
+    "topic": "토요일 9일 · 일요일 8일",
+    "yt_a": "2027년 결혼, 토요일 9일과 일요일 8일",
+    "yt_b": "2027년 주말 좋은 날, 토요일이 하나 더",
+    "ig_first": "2027년 주말 좋은 날, 토요일 9일 · 일요일 8일. 어느 쪽이 유리할까요.",
+    "ig_caption": "2027년 주말 좋은 날, 토요일 9일 · 일요일 8일. 어느 쪽이 유리할까요.\n\n2027년 주말 손 없는 날 열일곱 번 중 토요일이 아홉 번, 일요일이 여덟 번입니다. 예식은 토요일에 몰리기 때문에 같은 날짜라면 토요일이 먼저 닫힙니다. 일요일은 조건을 비교해 볼 여지가 있지만, 하객의 다음 날 출근을 생각해야 합니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#결혼날짜 #토요일결혼 #일요일결혼 #2027결혼 #웨딩 #백년택일",
+    "hashtags": "#결혼날짜 #토요일결혼 #일요일결혼 #2027결혼 #웨딩 #백년택일",
+    "video": "videos/EP09_reel.mp4",
+    "filename": "EP09_reel.mp4"
+  },
+  {
+    "num": 10,
+    "ep": "EP10",
+    "week": 1,
+    "date": "12-19 (토)",
+    "time": "19:30",
+    "axis": "오해/반박",
+    "topic": "사주에 나쁜 날은 없다",
+    "yt_a": "사주에 나쁜 날은 없습니다",
+    "yt_b": "'이 날은 무조건 안 된다'는 말, 반만 맞습니다",
+    "ig_first": "사주에 '나쁜 날'은 없습니다. 피하는 날과 없는 날은 다릅니다.",
+    "ig_caption": "사주에 '나쁜 날'은 없습니다. 피하는 날과 없는 날은 다릅니다.\n\n사주에 나쁜 날이 따로 있는 건 아닙니다. 다만 두 사람의 기준과 부딪히는 날은 있어서, 그날을 피해 다른 날을 찾습니다. 없애는 일이 아니라 순서를 바꾸는 일입니다. 결과를 보장하는 상담은 근거가 없으니 조심하세요.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#사주 #택일 #결혼날짜 #운세 #결혼준비 #백년택일",
+    "hashtags": "#사주 #택일 #결혼날짜 #운세 #결혼준비 #백년택일",
+    "video": "videos/EP10_reel.mp4",
+    "filename": "EP10_reel.mp4"
+  },
+  {
+    "num": 11,
+    "ep": "EP11",
+    "week": 1,
+    "date": "12-20 (일)",
+    "time": "07:30",
+    "axis": "표형",
+    "topic": "2027년 연휴 캘린더 (설·추석·성탄)",
+    "yt_a": "2027년 결혼, 피해야 할 연휴 총정리",
+    "yt_b": "2027년 예식 날짜, 이 연휴만 피하면 됩니다",
+    "ig_first": "2027년 예식, 이 연휴만 피하면 됩니다. 설·추석·성탄 날짜 정리.",
+    "ig_caption": "2027년 예식, 이 연휴만 피하면 됩니다. 설·추석·성탄 날짜 정리.\n\n2027년 예식에서 먼저 빼야 할 날은 연휴입니다. 설날은 2월 6일부터 8일까지, 추석은 9월 14일부터 16일까지입니다. 어린이날 5월 5일, 부처님오신날 5월 13일, 성탄절 12월 25일도 하객이 오기 어려운 날입니다. 삼일절과 현충일, 광복절, 개천절, 한글날도 함께 확인하세요.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#2027결혼 #결혼날짜 #연휴 #설날 #추석 #결혼준비 #백년택일",
+    "hashtags": "#2027결혼 #결혼날짜 #연휴 #설날 #추석 #결혼준비 #백년택일",
+    "video": "videos/EP11_reel.mp4",
+    "filename": "EP11_reel.mp4"
+  },
+  {
+    "num": 12,
+    "ep": "EP12",
+    "week": 1,
+    "date": "12-20 (일)",
+    "time": "19:30",
+    "axis": "참여",
+    "topic": "댓글에 태어난 연도만 (참여 모집)",
+    "yt_a": "댓글에 연도만, 두 분 날짜 넣어드립니다",
+    "yt_b": "두 분 날짜, 저희가 골라드릴게요",
+    "ig_first": "댓글에 태어난 연도만 남겨주세요. 다음 편 표에 두 분 줄을 만들어 드립니다.",
+    "ig_caption": "댓글에 태어난 연도만 남겨주세요. 다음 편 표에 두 분 줄을 만들어 드립니다.\n\n두 분 날짜를 다음 편 표에 넣어 드립니다. 댓글에 태어난 연도만 남겨 주세요. 생일이나 시각은 받지 않습니다. 12월 26일 밤까지 받고, 27일 편에 두 분 줄을 만들어 드립니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#결혼날짜 #택일 #2027결혼 #예비부부 #결혼준비 #백년택일",
+    "hashtags": "#결혼날짜 #택일 #2027결혼 #예비부부 #결혼준비 #백년택일",
+    "video": "videos/EP12_reel.mp4",
+    "filename": "EP12_reel.mp4"
+  },
+  {
+    "num": 13,
+    "ep": "EP13",
+    "week": 1,
+    "date": "12-21 (월)",
+    "time": "07:30",
+    "axis": "출산",
+    "topic": "2027년 2월 4일 10:46, 띠가 바뀐다",
+    "yt_a": "2027년 2월 출생, 말띠일까 양띠일까",
+    "yt_b": "2027년 2월 4일 10시 46분, 띠가 바뀝니다",
+    "ig_first": "2027년 2월 4일 오전 10시 46분, 이 시각에 띠가 바뀝니다.",
+    "ig_caption": "2027년 2월 4일 오전 10시 46분, 이 시각에 띠가 바뀝니다.\n\n2027년 2월 4일 오전 10시 46분에 입춘이 지나면서 띠가 바뀝니다. 그 전에 태어나면 말띠, 이후에 태어나면 양띠입니다. 사주는 입춘을 기준으로 보고, 일상과 행정은 설날인 2월 7일을 기준으로 봅니다. 그래서 2월 4일부터 6일 사이 출생은 보는 기준에 따라 띠가 갈립니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#출산택일 #2027출산 #띠 #입춘 #사주 #출산준비 #백년택일",
+    "hashtags": "#출산택일 #2027출산 #띠 #입춘 #사주 #출산준비 #백년택일",
+    "video": "videos/EP13_reel.mp4",
+    "filename": "EP13_reel.mp4"
+  },
+  {
+    "num": 14,
+    "ep": "EP14",
+    "week": 1,
+    "date": "12-21 (월)",
+    "time": "19:30",
+    "axis": "실수/체크",
+    "topic": "결혼 날짜, 몇 달 전에 정하나 (D-12 역산)",
+    "yt_a": "결혼 날짜, 몇 달 전에 정해야 할까",
+    "yt_b": "2027년 상반기 결혼이면 이미 6개월 안쪽입니다",
+    "ig_first": "결혼 날짜는 12개월 전에 정합니다. 2027년 상반기라면 이미 6개월 안쪽이에요.",
+    "ig_caption": "결혼 날짜는 12개월 전에 정합니다. 2027년 상반기라면 이미 6개월 안쪽이에요.\n\n결혼 날짜는 보통 12개월 전에 정합니다. 12개월 전에는 예식장을 돌고, 9개월 전에는 계약과 날짜를 확정합니다. 6개월 전에는 청첩장과 스드메를, 3개월 전에는 최종 인원을 정합니다. 2027년 상반기 결혼이라면 이미 6개월 안쪽이니, 남은 날짜 중에서 고르는 것이 현실적입니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#결혼준비 #결혼날짜 #웨딩플래닝 #2027결혼 #예비부부 #백년택일",
+    "hashtags": "#결혼준비 #결혼날짜 #웨딩플래닝 #2027결혼 #예비부부 #백년택일",
+    "video": "videos/EP14_reel.mp4",
+    "filename": "EP14_reel.mp4"
+  },
+  {
+    "num": 15,
+    "ep": "EP15",
+    "week": 2,
+    "date": "12-22 (화)",
+    "time": "07:30",
+    "axis": "출산",
+    "topic": "출산 예정일은 약속이 아니다",
+    "yt_a": "출산 예정일은 약속이 아닙니다",
+    "yt_b": "출산 날짜, 하루가 아니라 2주를 봅니다",
+    "ig_first": "출산 예정일은 약속이 아닙니다. 그래서 하루가 아니라 2주를 후보로 봅니다.",
+    "ig_caption": "출산 예정일은 약속이 아닙니다. 그래서 하루가 아니라 2주를 후보로 봅니다.\n\n출산 예정일은 약속이 아닙니다. 예정일 그대로 태어나는 경우는 많지 않고, 앞뒤로 움직입니다. 그래서 날짜를 고를 때는 하루가 아니라 예정일 앞뒤 2주를 후보로 보고, 그 안에서 좋은 날 세 개를 미리 정해 두는 방식이 현실적입니다. 정확한 판단은 담당 의료진과 상의하세요.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#출산택일 #출산예정일 #출산준비 #2027출산 #사주 #백년택일",
+    "hashtags": "#출산택일 #출산예정일 #출산준비 #2027출산 #사주 #백년택일",
+    "video": "videos/EP15_reel.mp4",
+    "filename": "EP15_reel.mp4"
+  },
+  {
+    "num": 16,
+    "ep": "EP16",
+    "week": 2,
+    "date": "12-22 (화)",
+    "time": "19:30",
+    "axis": "오해/반박",
+    "topic": "띠는 1월 1일에 바뀌지 않는다",
+    "yt_a": "띠는 1월 1일에 바뀌지 않습니다",
+    "yt_b": "1월생 2월생, 무슨 띠인지 답이 갈리는 이유",
+    "ig_first": "띠는 1월 1일에 바뀌지 않습니다. 세 가지 기준이 있어요.",
+    "ig_caption": "띠는 1월 1일에 바뀌지 않습니다. 세 가지 기준이 있어요.\n\n띠는 1월 1일에 바뀌지 않습니다. 기준이 세 가지입니다. 사주와 택일은 입춘을 봅니다. 2027년은 2월 4일 오전 10시 46분입니다. 일상과 행정은 설날을 봅니다. 2027년은 2월 7일입니다. 달력과 언론은 1월 1일을 쓰기도 합니다. 그래서 1~2월생은 무슨 띠냐는 답이 갈립니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#띠 #입춘 #사주 #출산택일 #1월생 #2월생 #백년택일",
+    "hashtags": "#띠 #입춘 #사주 #출산택일 #1월생 #2월생 #백년택일",
+    "video": "videos/EP16_reel.mp4",
+    "filename": "EP16_reel.mp4"
+  },
+  {
+    "num": 17,
+    "ep": "EP17",
+    "week": 2,
+    "date": "12-23 (수)",
+    "time": "07:30",
+    "axis": "출산",
+    "topic": "출산 날짜를 고르는 두 가지 경우",
+    "yt_a": "출산 날짜 고르는 두 가지 경우",
+    "yt_b": "계획분만·자연분만, 순서가 다릅니다",
+    "ig_first": "출산 날짜, 두 경우로 나뉩니다. 병원 일정이 먼저예요.",
+    "ig_caption": "출산 날짜, 두 경우로 나뉩니다. 병원 일정이 먼저예요.\n\n출산 날짜를 고르는 경우는 두 가지입니다. 계획 분만이라면 병원에서 가능한 날을 먼저 받고, 그 안에서 사주 후보를 골라 확정합니다. 자연 분만이라면 후보 세 날을 미리 정해 두고, 진통이 시작된 날과 가장 가까운 후보를 씁니다. 어느 쪽이든 병원 일정이 먼저입니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#출산택일 #계획분만 #자연분만 #출산준비 #2027출산 #백년택일",
+    "hashtags": "#출산택일 #계획분만 #자연분만 #출산준비 #2027출산 #백년택일",
+    "video": "videos/EP17_reel.mp4",
+    "filename": "EP17_reel.mp4"
+  },
+  {
+    "num": 18,
+    "ep": "EP18",
+    "week": 2,
+    "date": "12-23 (수)",
+    "time": "19:30",
+    "axis": "Q&A",
+    "topic": "프러포즈 다음 주에 할 일 3가지",
+    "yt_a": "프러포즈 다음 주에 할 일 3가지",
+    "yt_b": "결혼 결심했다면, 반지보다 먼저 정할 것",
+    "ig_first": "프러포즈 다음 주에 할 일 세 가지. 반지보다 먼저 정할 게 있어요.",
+    "ig_caption": "프러포즈 다음 주에 할 일 세 가지. 반지보다 먼저 정할 게 있어요.\n\n프러포즈 다음 주에 할 일은 세 가지입니다. 양가 인사 일정을 먼저 잡고, 예산과 하객 수를 정하고, 결혼 시기를 한 줄로 정합니다. 예를 들어 2027년 봄처럼요. 이 셋이 있으면 날짜 후보를 바로 좁힐 수 있습니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#프러포즈 #결혼준비 #상견례 #결혼날짜 #예비부부 #백년택일",
+    "hashtags": "#프러포즈 #결혼준비 #상견례 #결혼날짜 #예비부부 #백년택일",
+    "video": "videos/EP18_reel.mp4",
+    "filename": "EP18_reel.mp4"
+  },
+  {
+    "num": 19,
+    "ep": "EP19",
+    "week": 2,
+    "date": "12-24 (목)",
+    "time": "07:30",
+    "axis": "표형",
+    "topic": "2027년 1월, 가장 가까운 좋은 날",
+    "yt_a": "2027년 1월 좋은 날, 가장 가까운 날짜",
+    "yt_b": "2027년 1월 결혼·촬영, 좋은 날 6일",
+    "ig_first": "2027년 1월, 가장 가까운 좋은 날은 1월 16·17일입니다.",
+    "ig_caption": "2027년 1월, 가장 가까운 좋은 날은 1월 16·17일입니다.\n\n2027년 1월, 가장 가까운 좋은 날은 6일과 7일입니다. 주말로는 16일과 17일이 있습니다. 그 뒤로 26일과 27일이 있습니다. 1월에 예식이나 촬영, 가족 모임을 잡는다면 이 엿새 안에서 고르면 됩니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#2027년1월 #결혼날짜 #손없는날 #스몰웨딩 #웨딩촬영 #백년택일",
+    "hashtags": "#2027년1월 #결혼날짜 #손없는날 #스몰웨딩 #웨딩촬영 #백년택일",
+    "video": "videos/EP19_reel.mp4",
+    "filename": "EP19_reel.mp4"
+  },
+  {
+    "num": 20,
+    "ep": "EP20",
+    "week": 2,
+    "date": "12-24 (목)",
+    "time": "19:30",
+    "axis": "실수/체크",
+    "topic": "날짜 정했으면 가족 달력부터",
+    "yt_a": "결혼 날짜 정했으면 가족 달력부터 보세요",
+    "yt_b": "날짜 겹치면 평생 겹칩니다, 가족 기념일 체크",
+    "ig_first": "날짜 정했으면 가족 달력부터. 겹치면 평생 겹칩니다.",
+    "ig_caption": "날짜 정했으면 가족 달력부터. 겹치면 평생 겹칩니다.\n\n날짜를 정했으면 가족 달력부터 보세요. 부모님 생신, 형제나 친척의 결혼기념일, 가족 여행이나 제사 날짜가 겹치면 평생 겹칩니다. 가족 단톡방에 한 번만 물어보면 됩니다. 겹치는 날을 미리 알면 조정도 쉽습니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#결혼준비 #결혼날짜 #가족 #기념일 #예비부부 #백년택일",
+    "hashtags": "#결혼준비 #결혼날짜 #가족 #기념일 #예비부부 #백년택일",
+    "video": "videos/EP20_reel.mp4",
+    "filename": "EP20_reel.mp4"
+  },
+  {
+    "num": 21,
+    "ep": "EP21",
+    "week": 2,
+    "date": "12-25 (금)",
+    "time": "07:30",
+    "axis": "A/B·투표",
+    "topic": "부모님이 고른 날 vs 우리가 고른 날",
+    "yt_a": "부모님이 고른 날 vs 우리가 고른 날",
+    "yt_b": "결혼 날짜로 의견이 갈렸다면",
+    "ig_first": "부모님이 고른 날 vs 우리가 고른 날. 여러분은 어느 쪽인가요?",
+    "ig_caption": "부모님이 고른 날 vs 우리가 고른 날. 여러분은 어느 쪽인가요?\n\n두 날짜로 의견이 갈렸습니다. 부모님이 고른 3월 27일과, 두 사람이 고른 5월 15일입니다. 다섯 가지 기준으로 세어 보면 80점과 90점입니다. 다만 5월은 성수기라 비용이 높고, 3월은 가족이 모두 편한 날입니다. 댓글로 1번인지 2번인지 남겨 주세요.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#결혼날짜 #결혼준비 #부모님 #예비부부 #웨딩 #백년택일",
+    "hashtags": "#결혼날짜 #결혼준비 #부모님 #예비부부 #웨딩 #백년택일",
+    "video": "videos/EP21_reel.mp4",
+    "filename": "EP21_reel.mp4"
+  },
+  {
+    "num": 22,
+    "ep": "EP22",
+    "week": 2,
+    "date": "12-25 (금)",
+    "time": "19:30",
+    "axis": "오해/반박",
+    "topic": "우리가 보는 것과 보지 않는 것",
+    "yt_a": "날짜 하나로 결혼이 달라질까요",
+    "yt_b": "택일에서 보는 것과 보지 않는 것",
+    "ig_first": "날짜 하나로 결혼이 달라질까요. 저희가 보는 것과 보지 않는 것.",
+    "ig_caption": "날짜 하나로 결혼이 달라질까요. 저희가 보는 것과 보지 않는 것.\n\n날짜 하나로 결혼이 달라질까요. 저희가 보는 것과 보지 않는 것을 나눠 말씀드립니다. 보는 것은 두 사람 사주, 피하는 날, 행사 종류입니다. 보지 않는 것은 행복이나 이혼의 예측, 특정 날짜의 보장, 다른 업체와의 비교입니다. 날짜는 조건을 맞추는 일이지, 결과를 정하는 일이 아닙니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#택일 #사주 #결혼날짜 #결혼준비 #운세 #백년택일",
+    "hashtags": "#택일 #사주 #결혼날짜 #결혼준비 #운세 #백년택일",
+    "video": "videos/EP22_reel.mp4",
+    "filename": "EP22_reel.mp4"
+  },
+  {
+    "num": 23,
+    "ep": "EP23",
+    "week": 2,
+    "date": "12-26 (토)",
+    "time": "07:30",
+    "axis": "표형",
+    "topic": "2027년 11월, 사흘 몰린 달",
+    "yt_a": "2027년 11월 결혼, 좋은 주말은 사흘",
+    "yt_b": "2027년 11월 손 없는 날 총정리",
+    "ig_first": "2027년 11월, 좋은 주말이 사흘 몰려 있습니다. 6·7·27일.",
+    "ig_caption": "2027년 11월, 좋은 주말이 사흘 몰려 있습니다. 6·7·27일.\n\n2027년 11월은 주말 손 없는 날이 사흘입니다. 6일과 7일이 연달아 있고, 27일이 또 있습니다. 한 달에 사흘이 몰린 것은 2027년에서 11월뿐입니다. 11월 결혼을 생각한다면 이 사흘만 보면 됩니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#11월결혼 #2027결혼 #결혼날짜 #손없는날 #웨딩 #백년택일",
+    "hashtags": "#11월결혼 #2027결혼 #결혼날짜 #손없는날 #웨딩 #백년택일",
+    "video": "videos/EP23_reel.mp4",
+    "filename": "EP23_reel.mp4"
+  },
+  {
+    "num": 24,
+    "ep": "EP24",
+    "week": 2,
+    "date": "12-26 (토)",
+    "time": "19:30",
+    "axis": "실수/체크",
+    "topic": "같은 날짜라도 시간이 다르면 다르다",
+    "yt_a": "예식 시간대, 언제가 좋을까",
+    "yt_b": "같은 날짜라도 시간이 다르면 다릅니다",
+    "ig_first": "같은 날짜라도 시간이 다르면 다릅니다. 예식 시간대 정리.",
+    "ig_caption": "같은 날짜라도 시간이 다르면 다릅니다. 예식 시간대 정리.\n\n같은 날짜라도 예식 시간이 다르면 하객 경험이 달라집니다. 낮 12시 예식은 식사까지 한 번에 끝나고, 오후 5시 예식은 피로가 덜하지만 하객 이동이 늦습니다. 오전 11시는 가장 무난한 시간대입니다. 날짜를 물을 때 시간도 같이 물어보세요.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#예식시간 #결혼준비 #웨딩홀 #결혼식 #예비부부 #백년택일",
+    "hashtags": "#예식시간 #결혼준비 #웨딩홀 #결혼식 #예비부부 #백년택일",
+    "video": "videos/EP24_reel.mp4",
+    "filename": "EP24_reel.mp4"
+  },
+  {
+    "num": 25,
+    "ep": "EP25",
+    "week": 2,
+    "date": "12-27 (일)",
+    "time": "07:30",
+    "axis": "출산",
+    "topic": "주말·공휴일 출산, 미리 확인할 것",
+    "yt_a": "주말 출산, 미리 확인할 3가지",
+    "yt_b": "공휴일에 태어나면, 병원에 물어볼 것",
+    "ig_first": "주말·공휴일 출산, 병원에 미리 물어볼 세 가지.",
+    "ig_caption": "주말·공휴일 출산, 병원에 미리 물어볼 세 가지.\n\n주말이나 공휴일에 태어나면 무엇이 달라질까요. 병원마다 분만 일정과 인력이 달라서, 미리 확인할 수 있는 것부터 정리했습니다. 분만 예약이 언제부터 가능한지, 주말에 마취과가 상주하는지, 예정일 전후 사흘 중 가능한 날이 언제인지입니다. 의료 판단은 담당 의료진의 몫입니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#출산택일 #출산준비 #주말출산 #2027출산 #병원 #백년택일",
+    "hashtags": "#출산택일 #출산준비 #주말출산 #2027출산 #병원 #백년택일",
+    "video": "videos/EP25_reel.mp4",
+    "filename": "EP25_reel.mp4"
+  },
+  {
+    "num": 26,
+    "ep": "EP26",
+    "week": 2,
+    "date": "12-27 (일)",
+    "time": "19:30",
+    "axis": "참여",
+    "topic": "댓글로 온 두 분 (참여 반영편)",
+    "yt_a": "댓글로 온 두 분, 2027년 날짜 골라드렸습니다",
+    "yt_b": "1995·1997 두 분의 2027년 결혼 날짜",
+    "ig_first": "댓글로 온 두 분, 표에 넣었습니다. 1995년·1997년 두 분.",
+    "ig_caption": "댓글로 온 두 분, 표에 넣었습니다. 1995년·1997년 두 분.\n\n댓글로 태어난 연도를 남겨 주신 두 분, 표에 넣었습니다. 1995년과 1997년 두 분입니다. 1995년은 돼지띠라 3월 27일을, 1997년은 소띠라 1월 16일과 7월 3일을 뺐습니다. 남은 날 중에서 두 사람이 함께 가능한 날로 세 개씩 골랐습니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#결혼날짜 #택일 #2027결혼 #예비부부 #결혼준비 #백년택일",
+    "hashtags": "#결혼날짜 #택일 #2027결혼 #예비부부 #결혼준비 #백년택일",
+    "video": "videos/EP26_reel.mp4",
+    "filename": "EP26_reel.mp4"
+  },
+  {
+    "num": 27,
+    "ep": "EP27",
+    "week": 2,
+    "date": "12-28 (월)",
+    "time": "07:30",
+    "axis": "Q&A",
+    "topic": "두 사람 띠가 같을 때",
+    "yt_a": "두 사람 띠가 같으면 날짜는 어떻게",
+    "yt_b": "같은 띠면 사주도 같을까요",
+    "ig_first": "두 사람 띠가 같으면, 날짜는 어떻게 정할까요.",
+    "ig_caption": "두 사람 띠가 같으면, 날짜는 어떻게 정할까요.\n\n두 사람 띠가 같으면 날짜는 어떻게 정할까요. 같은 띠라고 같은 사주는 아닙니다. 태어난 달과 날, 시각이 다르면 여덟 글자가 달라집니다. 다만 피하는 날은 두 사람 모두에게 걸리기 때문에, 띠만 알아도 후보는 절반으로 줄일 수 있습니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#사주 #띠 #결혼날짜 #택일 #예비부부 #백년택일",
+    "hashtags": "#사주 #띠 #결혼날짜 #택일 #예비부부 #백년택일",
+    "video": "videos/EP27_reel.mp4",
+    "filename": "EP27_reel.mp4"
+  },
+  {
+    "num": 28,
+    "ep": "EP28",
+    "week": 2,
+    "date": "12-28 (월)",
+    "time": "19:30",
+    "axis": "축하",
+    "topic": "2027년 결혼하는 두 분, 미리 축하 + 시리즈 정리",
+    "yt_a": "2027년 결혼하는 두 분께, 주말 좋은 날 총정리",
+    "yt_b": "2027년 결혼 날짜, 17일에서 13일로",
+    "ig_first": "2027년에 결혼하는 두 분, 미리 축하드립니다. 2주 정리 마지막 편.",
+    "ig_caption": "2027년에 결혼하는 두 분, 미리 축하드립니다. 2주 정리 마지막 편.\n\n2027년에 결혼하는 두 분, 미리 축하드립니다. 상반기 주말 좋은 날은 여덟 번, 하반기는 아홉 번입니다. 열일곱 날 중 연휴에 끼는 나흘을 빼면 열세 날이 남습니다. 2주 동안 정리한 표는 프로필에 모아두었으니 필요할 때 다시 보세요.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일(연휴 4일 제외 13일). 재미·참고용 자료입니다.\n\n#2027결혼 #결혼날짜 #축하 #예비부부 #결혼준비 #백년택일",
+    "hashtags": "#2027결혼 #결혼날짜 #축하 #예비부부 #결혼준비 #백년택일",
+    "video": "videos/EP28_reel.mp4",
+    "filename": "EP28_reel.mp4"
+  }
+];
+let currentFilter = 'all';
+
+function isDone(ep) {
+  return localStorage.getItem('done_' + ep) === '1';
+}
+
+function toggleDone(ep) {
+  const next = !isDone(ep);
+  if (next) localStorage.setItem('done_' + ep, '1');
+  else localStorage.removeItem('done_' + ep);
+  render();
+}
+
+function legacyCopy(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function copyText(text, btn, defaultLabel, capBox) {
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (_) {
+    ok = false;
+  }
+  if (!ok) ok = legacyCopy(text);
+  if (!ok && capBox) capBox.classList.add('expanded');
+  btn.textContent = ok ? '복사됨 ✓' : '본문 펼쳐짐';
+  btn.classList.add('flash-ok');
+  clearTimeout(btn._resetTimer);
+  btn._resetTimer = setTimeout(() => {
+    btn.textContent = defaultLabel;
+    btn.classList.remove('flash-ok');
+  }, 1600);
+}
+
+function render() {
+  const doneCount = EPISODES.filter(e => isDone(e.ep)).length;
+  document.getElementById('progressPill').textContent = `업로드 ${doneCount} / ${EPISODES.length}`;
+
+  const list = EPISODES.filter(e => {
+    if (currentFilter === 'w1') return e.week === 1;
+    if (currentFilter === 'w2') return e.week === 2;
+    if (currentFilter === 'todo') return !isDone(e.ep);
+    if (currentFilter === 'done') return isDone(e.ep);
+    return true;
+  });
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+
+  list.forEach(item => {
+    const done = isDone(item.ep);
+    const card = document.createElement('article');
+    card.className = 'card' + (done ? ' is-done' : '');
+
+    card.innerHTML = `
+      <div class="meta-row">
+        <div class="meta-left">
+          <span class="ep-badge">${item.ep}</span>
+          <span>${item.date} ${item.time}</span>
+          <span class="axis-badge">${item.axis}</span>
+        </div>
+        <button class="done-btn ${done ? 'checked' : ''}" type="button">${done ? '올림 ✓' : '완료 체크'}</button>
+      </div>
+      <h2 class="topic">${item.topic}</h2>
+      <div class="caption-box" title="눌러서 전체 보기">${item.ig_caption}</div>
+      <div class="actions">
+        <button class="btn btn-left" type="button">캡션 복사</button>
+        <a class="btn btn-right" href="${item.video}" download="${item.filename}">영상 다운</a>
+      </div>
+      <div class="yt-row">
+        <button class="yt-chip" type="button">유튜브 A: ${item.yt_a}</button>
+      </div>
+    `;
+
+    card.querySelector('.done-btn').addEventListener('click', () => toggleDone(item.ep));
+    const capBox = card.querySelector('.caption-box');
+    capBox.addEventListener('click', () => capBox.classList.toggle('expanded'));
+
+    const btnLeft = card.querySelector('.btn-left');
+    btnLeft.addEventListener('click', () => copyText(item.ig_caption, btnLeft, '캡션 복사', capBox));
+
+    const btnRight = card.querySelector('.btn-right');
+    btnRight.addEventListener('click', () => {
+      const label = btnRight.textContent;
+      btnRight.textContent = '내려받는 중…';
+      setTimeout(() => { btnRight.textContent = label; }, 1600);
+    });
+
+    const ytChip = card.querySelector('.yt-chip');
+    ytChip.addEventListener('click', () => copyText(item.yt_a, ytChip, '유튜브 A: ' + item.yt_a, null));
+
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('filters').addEventListener('click', (e) => {
+  const b = e.target.closest('.filter-btn');
+  if (!b) return;
+  currentFilter = b.dataset.filter;
+  document.querySelectorAll('.filter-btn').forEach(x => x.classList.toggle('active', x === b));
+  render();
+});
+
+render();
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
