@@ -122,6 +122,26 @@
     grid-template-columns: 1fr;
     gap: 14px;
   }
+  .empty {
+    grid-column: 1 / -1;
+    background: var(--card);
+    border: 1px dashed var(--card-border);
+    border-radius: 16px;
+    padding: 52px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .empty strong {
+    display: block;
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .cnt { font-variant-numeric: tabular-nums; opacity: 0.85; }
   @media (min-width: 720px) {
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -264,24 +284,27 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>백년택일 릴스 28편</h1>
+      <h1 id="appTitle">백년택일 릴스 28편</h1>
       <p class="sub">12/15(화) ~ 12/28(월) · 왼쪽 캡션 복사, 오른쪽 영상 다운</p>
     </div>
     <div class="progress-pill" id="progressPill">업로드 0 / 28</div>
   </header>
 
   <div class="filters" id="filters">
-    <button class="filter-btn active" data-filter="all">전체 28</button>
-    <button class="filter-btn" data-filter="w1">1주차 (12/15~21)</button>
-    <button class="filter-btn" data-filter="w2">2주차 (12/22~28)</button>
-    <button class="filter-btn" data-filter="todo">미완료</button>
-    <button class="filter-btn" data-filter="done">완료</button>
+    <button class="filter-btn active" data-filter="todo" type="button">미완료 <span class="cnt" id="countTodo">28</span></button>
+    <button class="filter-btn" data-filter="all" type="button">전체 <span class="cnt" id="countAll">28</span></button>
+    <button class="filter-btn" data-filter="w1" type="button">1주차 (12/15~21)</button>
+    <button class="filter-btn" data-filter="w2" type="button">2주차 (12/22~28)</button>
+    <button class="filter-btn" data-filter="done" type="button">완료 <span class="cnt" id="countDone">0</span></button>
   </div>
+  <p class="sub" id="filterHint" style="margin:-8px 0 14px">완료 체크하면 이 목록에서 바로 사라집니다. 다시 보려면 <b>완료</b> 탭.</p>
 
   <div class="grid" id="grid"></div>
 </div>
 
 <script>
+/* 새 편을 추가할 때: 아래 배열 맨 끝에 항목을 붙이고 videos/EPxx_reel.mp4 를 넣으면
+   목록·필터 개수·진행 표시·제목이 자동으로 늘어납니다. */
 const EPISODES = [
   {
     "num": 1,
@@ -732,7 +755,7 @@ const EPISODES = [
     "filename": "EP28_reel.mp4"
   }
 ];
-let currentFilter = 'all';
+let currentFilter = 'todo';
 
 function isDone(ep) {
   return localStorage.getItem('done_' + ep) === '1';
@@ -787,9 +810,37 @@ async function copyText(text, btn, defaultLabel, capBox) {
   }, 1600);
 }
 
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
+
+function emptyHTML(filter) {
+  if (filter === 'todo') {
+    return '<strong>모든 릴스를 올렸어요!</strong>새 콘텐츠를 요청하시면 여기에 이어서 채워집니다.';
+  }
+  if (filter === 'done') {
+    return '<strong>아직 완료한 릴스가 없어요.</strong>미완료 탭에서 완료 체크를 누르면 여기로 옮겨집니다.';
+  }
+  return '<strong>여기에 보여드릴 릴스가 아직 없어요.</strong>위의 다른 탭을 눌러 보세요.';
+}
+
 function render() {
   const doneCount = EPISODES.filter(e => isDone(e.ep)).length;
-  document.getElementById('progressPill').textContent = `업로드 ${doneCount} / ${EPISODES.length}`;
+  const total = EPISODES.length;
+  document.getElementById('progressPill').textContent = `업로드 ${doneCount} / ${total}`;
+  setText('appTitle', `백년택일 릴스 ${total}편`);
+  document.title = `백년택일 릴스 ${total}편`;
+  setText('countAll', total);
+  setText('countTodo', total - doneCount);
+  setText('countDone', doneCount);
+
+  const hint = document.getElementById('filterHint');
+  if (hint) {
+    if (currentFilter === 'todo') hint.innerHTML = '완료 체크하면 이 목록에서 바로 사라집니다. 다시 보려면 <b>완료</b> 탭.';
+    else if (currentFilter === 'done') hint.innerHTML = '체크를 해제하면 다시 <b>미완료</b>로 돌아갑니다.';
+    else hint.innerHTML = '완료 체크한 편은 흐리게 표시됩니다. <b>완료</b> 탭에서 모아 볼 수 있어요.';
+  }
 
   const list = EPISODES.filter(e => {
     if (currentFilter === 'w1') return e.week === 1;
@@ -801,6 +852,14 @@ function render() {
 
   const grid = document.getElementById('grid');
   grid.innerHTML = '';
+
+  if (list.length === 0) {
+    const box = document.createElement('div');
+    box.className = 'empty';
+    box.innerHTML = emptyHTML(currentFilter);
+    grid.appendChild(box);
+    return;
+  }
 
   list.forEach(item => {
     const done = isDone(item.ep);
