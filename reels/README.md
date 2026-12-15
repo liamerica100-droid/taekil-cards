@@ -18,10 +18,10 @@
 ```
 index.html         앱 화면 + 28편 데이터 (EPISODES 배열)
 manifest.json      PWA 설정
-sw.js              앱 셸 캐시 (영상은 캐시하지 않음, 현재 캐시 버전 v2)
+sw.js              앱 셸 캐시 (영상은 캐시하지 않음, 현재 캐시 버전 v3)
 icon-192.png        앱 아이콘
 icon-512.png        앱 아이콘
-videos/EP01~28_reel.mp4   릴스 28편 (9:16, 합계 약 13MB)
+videos/EP01~28_reel.mp4   릴스 28편 (9:16, 7.5초 단일 카드, 합계 약 2.4MB)
 ```
 
 ## 고치는 방법
