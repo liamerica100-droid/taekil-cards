@@ -547,6 +547,12 @@ return exists ? [] : [{ json: row }];</code></pre>
   /* ---------------------------------------------------
      상태
      --------------------------------------------------- */
+  try {
+    if (new URLSearchParams(location.search).has('reset')) {
+      Object.values(KEY).forEach(k => localStorage.removeItem(k));
+    }
+  } catch (e) {}
+
   const state = {
     user: read(KEY.user, null),
     userPosts: read(KEY.posts, []),
@@ -650,6 +656,7 @@ return exists ? [] : [{ json: row }];</code></pre>
         </div>
         <button type="button" data-act="library" role="menuitem">내 서재</button>
         <button type="button" data-act="free" role="menuitem">무료 자료</button>
+        <button type="button" data-act="reset" role="menuitem">데모 초기화</button>
         <button type="button" data-act="logout" role="menuitem">로그아웃</button>`;
       area.appendChild(menu);
       menu.addEventListener('click', (ev) => {
@@ -660,6 +667,7 @@ return exists ? [] : [{ json: row }];</code></pre>
         if (act.dataset.act === 'logout') { logout(); }
         else if (act.dataset.act === 'library') { openLibrary(); }
         else if (act.dataset.act === 'free') { location.hash = '#free'; }
+        else if (act.dataset.act === 'reset') { resetDemo(); }
       });
     });
   }
@@ -960,6 +968,12 @@ return exists ? [] : [{ json: row }];</code></pre>
     const next = pendingAction;
     pendingAction = null;
     if (typeof next === 'function') setTimeout(next, 80);
+  }
+
+  function resetDemo() {
+    Object.values(KEY).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    try { localStorage.removeItem('pitree.seenIntro'); } catch (e) {}
+    location.reload();
   }
 
   function logout() {
