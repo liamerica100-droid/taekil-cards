@@ -799,10 +799,8 @@ return exists ? [] : [{ json: row }];</code></pre>
       return `
       <article class="book-card" data-book="${b.id}">
         <div class="cover ${b.cover}">
-          <div>
-            <p class="cover-kicker">${esc(b.kicker)}</p>
-            <p class="cover-title">${esc(b.title)}</p>
-          </div>
+          <p class="cover-kicker">${esc(b.kicker)}</p>
+          <p class="cover-title">${esc(b.title)}</p>
           <div class="cover-foot">
             <span class="cover-brand">파이트리.ai</span>
             ${NODES_SVG}
