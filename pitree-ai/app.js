@@ -616,6 +616,7 @@ return exists ? [] : [{ json: row }];</code></pre>
   function route() {
     const h = (location.hash || '#community').replace('#', '').split('?')[0];
     setView(VIEWS.includes(h) ? h : 'community');
+    if (!root.hidden) closeModal();
   }
 
   /* ---------------------------------------------------
@@ -1181,7 +1182,7 @@ return exists ? [] : [{ json: row }];</code></pre>
       <p class="modal-eyebrow">결제 확인</p>
       <h2 class="modal-title" id="modalTitle">구매 전 확인</h2>
       <div class="checkout-item" style="margin-top:18px">
-        <div class="checkout-cover cover ${b.cover}" style="padding:8px;display:flex;align-items:flex-end"></div>
+        <div class="checkout-cover cover ${b.cover}" style="padding:8px"><span class="mini-no">${b.kicker.slice(-2)}</span></div>
         <div>
           <h4>${esc(b.title)}</h4>
           <p>${esc(b.kicker)} · PDF + MD · ${b.pages}페이지</p>
@@ -1229,7 +1230,7 @@ return exists ? [] : [{ json: row }];</code></pre>
       <h2 class="modal-title" id="modalTitle" style="text-align:center">구매가 완료되었습니다</h2>
       <p class="modal-sub" style="text-align:center">데모 결제로 처리되었습니다. 내 서재에 바로 담겼습니다.</p>
       <div class="checkout-item" style="margin-top:20px">
-        <div class="checkout-cover cover ${b.cover}" style="padding:8px"></div>
+        <div class="checkout-cover cover ${b.cover}" style="padding:8px"><span class="mini-no">${b.kicker.slice(-2)}</span></div>
         <div>
           <h4>${esc(b.title)}</h4>
           <p>결제 금액 ${fmtPrice(b.price)} · 데모</p>
@@ -1253,7 +1254,7 @@ return exists ? [] : [{ json: row }];</code></pre>
       <p class="modal-sub">구매한 전자책은 계정에 남아 언제든 다시 열람할 수 있습니다.</p>
       ${owned.length ? owned.map(b => `
         <div class="checkout-item" style="margin-top:14px">
-          <div class="checkout-cover cover ${b.cover}" style="padding:8px"></div>
+          <div class="checkout-cover cover ${b.cover}" style="padding:8px"><span class="mini-no">${b.kicker.slice(-2)}</span></div>
           <div>
             <h4>${esc(b.title)}</h4>
             <p>${esc(b.kicker)} · ${b.pages}페이지</p>
@@ -1329,7 +1330,11 @@ return exists ? [] : [{ json: row }];</code></pre>
      --------------------------------------------------- */
   document.addEventListener('click', (e) => {
     const authBtn = e.target.closest('[data-open-auth]');
-    if (authBtn) { openAuth(authBtn.dataset.openAuth, ''); return; }
+    if (authBtn) {
+      if (state.user) { toast(state.user.nickname + '님, 이미 로그인되어 있습니다', true); return; }
+      openAuth(authBtn.dataset.openAuth, '');
+      return;
+    }
 
     const postBtn = e.target.closest('[data-open-post]');
     if (postBtn) { openPost(postBtn.dataset.openPost); return; }
