@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파이트리.ai — AI·자동화 실전 기록 커뮤니티</title>
+<meta name="description" content="실제로 자동화를 돌려본 사람들의 기록. AI·자동화 로그, 돈 되는 IT 정보, 회원 전용 전자책과 무료 자료.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230EA46B'/%3E%3Cpath d='M16 25v-9M14.5 12.7 9.6 9M17.5 12.7 22.4 9' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='white'/%3E%3Ccircle cx='16' cy='25.4' r='1.9' fill='white'/%3E%3Ccircle cx='9' cy='8' r='2' fill='white'/%3E%3Ccircle cx='23' cy='8' r='2' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#community" aria-label="파이트리.ai 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 25.4v-6.8M14.4 12.6 9.6 9M17.6 12.6 22.4 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2.6" fill="currentColor"/>
+          <circle cx="16" cy="25.4" r="1.9" fill="currentColor"/>
+          <circle cx="9" cy="8" r="2" fill="currentColor"/>
+          <circle cx="23" cy="8" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">파이트리<span class="brand-dot">.ai</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a class="nav-link" href="#community" data-nav="community">커뮤니티</a>
+      <a class="nav-link" href="#books" data-nav="books">전자책</a>
+      <a class="nav-link" href="#free" data-nav="free">무료 자료</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-write" id="writeBtn" type="button">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16h2.6l8-8a1.9 1.9 0 0 0-2.6-2.6l-8 8V16Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.6 6.4 13.6 8.4" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>글쓰기</span>
+      </button>
+      <div id="authArea" class="auth-area"></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= 커뮤니티 ================= -->
+  <section class="view" id="view-community" aria-label="커뮤니티">
+    <div class="container">
+      <div class="hero">
+        <p class="eyebrow"><span class="dot"></span>실제로 돌려본 AI·자동화 기록</p>
+        <h1>읽고 끝나는 정보 말고,<br><span class="hl">돌아가는</span> 자동화만 모읍니다.</h1>
+        <p class="hero-sub">n8n·Make·GPT·노션으로 굴러가는 파이프라인, 매출로 이어진 IT 정보, 실패 로그까지. 회원이 되면 무료 자료와 회원 전용 전자책까지 열립니다.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-open-auth="signup">무료로 시작하기</button>
+          <a class="btn btn-quiet" href="#books">전자책 둘러보기 →</a>
+        </div>
+      </div>
+
+      <div class="community-layout">
+        <div class="feed-col">
+          <div class="toolbar">
+            <div class="pills" id="categoryPills" role="tablist" aria-label="카테고리"></div>
+            <label class="search">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.2" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 3.2 3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <input type="search" id="searchInput" placeholder="제목·내용 검색" aria-label="글 검색">
+            </label>
+          </div>
+
+          <div id="feed" class="feed"></div>
+          <div id="feedEmpty" class="empty" hidden>
+            <p class="empty-title">검색 결과가 없습니다</p>
+            <p class="empty-sub">다른 키워드로 찾아보시거나, 첫 글을 직접 남겨보세요.</p>
+          </div>
+        </div>
+
+        <aside class="side-col">
+          <div class="card side-card side-cta" id="sideCta"></div>
+
+          <div class="ad-slot ad-slot-side" aria-label="광고 영역">
+            <span class="ad-tag">AD</span>
+            <span>Google AdSense 광고 영역 · 사이드바</span>
+          </div>
+
+          <div class="card side-card">
+            <h3 class="side-title">지금 많이 읽는 글</h3>
+            <ol class="rank-list" id="rankList"></ol>
+          </div>
+
+          <div class="card side-card side-free">
+            <p class="side-kicker">무료 자료</p>
+            <h3 class="side-title">자동화 체크리스트 42항목</h3>
+            <p class="side-desc">가입만 하면 바로 받는 첫 자료. 지금 자동화가 어디서 새는지 10분 만에 점검합니다.</p>
+            <a class="btn btn-outline btn-sm" href="#free">받으러 가기</a>
+          </div>
+
+          <p class="side-note">파이트리.ai는 정보 공유 커뮤니티입니다. 투자·수익을 보장하지 않으며, 모든 기록은 작성자의 경험입니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 전자책 ================= -->
+  <section class="view" id="view-books" aria-label="전자책" hidden>
+    <div class="container">
+      <div class="page-head">
+        <p class="eyebrow"><span class="dot"></span>회원 전용 전자책</p>
+        <h1>읽고 바로 세팅하는 실전 매뉴얼</h1>
+        <p class="page-sub">모두 제가 직접 돌려본 워크플로를 순서대로 정리했습니다. 로그인한 회원만 구매할 수 있습니다.</p>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+
+      <div class="ad-slot ad-slot-wide" aria-label="광고 영역">
+        <span class="ad-tag">AD</span>
+        <span>Google AdSense 광고 영역 · 전자책 목록 하단</span>
+      </div>
+
+      <div class="note-strip">
+        <strong>구매 전 확인</strong>
+        <span>전자책은 결제 후 마이페이지에서 언제든 다시 내려받을 수 있습니다. 이 화면은 데모이며 실제 결제는 이루어지지 않습니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 무료 자료 ================= -->
+  <section class="view" id="view-free" aria-label="무료 자료" hidden>
+    <div class="container">
+      <div class="page-head">
+        <p class="eyebrow"><span class="dot"></span>가입자 무료 자료</p>
+        <h1>회원가입만 하면 바로 받는 자료</h1>
+        <p class="page-sub">커뮤니티에 남겨둔 실전 템플릿입니다. 로그인하면 복사·다운로드가 열립니다.</p>
+      </div>
+      <div class="free-grid" id="freeGrid"></div>
+
+      <div class="funnel card">
+        <h2>무료 자료 → 커뮤니티 → 전자책</h2>
+        <ol class="funnel-steps">
+          <li><span class="step-num">1</span><div><strong>가입</strong><p>이메일과 닉네임만 있으면 끝. 3초면 됩니다.</p></div></li>
+          <li><span class="step-num">2</span><div><strong>자료 받기</strong><p>체크리스트·프롬프트·템플릿을 내려받아 바로 적용.</p></div></li>
+          <li><span class="step-num">3</span><div><strong>막히면 질문</strong><p>Q&amp;A 게시판에 로그를 붙이면 회원들이 봅니다.</p></div></li>
+          <li><span class="step-num">4</span><div><strong>전자책</strong><p>한 단계 더 깊이 가고 싶을 때, 회원 전용 가이드.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-brand">파이트리<span>.ai</span></p>
+      <p class="footer-desc">AI·자동화 실전 기록 커뮤니티 · PiTree.ai</p>
+    </div>
+    <div class="footer-links">
+      <a href="#community">커뮤니티</a>
+      <a href="#books">전자책</a>
+      <a href="#free">무료 자료</a>
+      <a href="#community" data-footer="guide">이용 안내</a>
+    </div>
+    <p class="footer-copy">© 2026 파이트리.ai · 프로토타입 데모</p>
+  </div>
+</footer>
+
+<div class="modal-root" id="modalRoot" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"></div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
