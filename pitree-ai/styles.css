@@ -367,10 +367,10 @@ input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
 }
 .free-icon svg{width:20px;height:20px}
 .free-card h3{font-size:16.5px;font-weight:750;letter-spacing:-0.03em;line-height:1.4}
-.free-card p{font-size:13.6px;color:var(--muted);line-height:1.62;margin-top:7px;flex:1}
-.free-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted-2);margin:14px 0 14px}
+.free-card p{font-size:13.6px;color:var(--muted);line-height:1.62;margin-top:7px}
+.free-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted-2);margin:14px 0}
 .free-meta .chip{border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-weight:600;color:var(--ink-2)}
-.free-card .btn{align-self:flex-start}
+.free-card .btn{align-self:flex-start;margin-top:auto}
 
 .funnel{margin:34px 0 64px;padding:26px}
 .funnel h2{font-size:19px;font-weight:750;letter-spacing:-0.035em}
