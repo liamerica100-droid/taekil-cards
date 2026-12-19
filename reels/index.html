@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>백년택일 릴스 28편</title>
-<meta name="description" content="백년택일 릴스 28편 (v4 클린 레이아웃 + 밀키 파스텔 · 2027·2028 주말 손 없는 날 + 콩알 커플) · 캡션 복사와 영상 다운로드">
+<title>백년택일 릴스 30편</title>
+<meta name="description" content="백년택일 릴스 30편 (v4 클린 레이아웃 + 밀키 파스텔 · 2027·2028 주말 손 없는 날 + 콩알 커플) · 캡션 복사와 영상 다운로드">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1E1B16">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -278,21 +278,53 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .sec-head {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 6px 2px -2px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  .sec-date {
+    font-family: Hahmlet, Pretendard, serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .sec-sub {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .sec-badge {
+    margin-left: auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .sec-head.today .sec-date { color: var(--accent); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1 id="appTitle">백년택일 릴스 28편</h1>
-      <p class="sub">12/20(일) ~ 1/2(토) · v4 클린 레이아웃 + 밀키 파스텔 · 왼쪽 캡션 복사, 오른쪽 영상 다운</p>
+      <h1 id="appTitle">백년택일 릴스 30편</h1>
+      <p class="sub">12/19(토) ~ 1/2(토) · v4 클린 레이아웃 + 밀키 파스텔 · 왼쪽 캡션 복사, 오른쪽 영상 다운</p>
     </div>
-    <div class="progress-pill" id="progressPill">업로드 0 / 28</div>
+    <div class="progress-pill" id="progressPill">업로드 0 / 30</div>
   </header>
 
   <div class="filters" id="filters">
-    <button class="filter-btn active" data-filter="todo" type="button">미완료 <span class="cnt" id="countTodo">28</span></button>
-    <button class="filter-btn" data-filter="all" type="button">전체 <span class="cnt" id="countAll">28</span></button>
+    <button class="filter-btn" data-filter="today" type="button">오늘 (12/19) <span class="cnt" id="countToday">2</span></button>
+    <button class="filter-btn active" data-filter="todo" type="button">미완료 <span class="cnt" id="countTodo">30</span></button>
+    <button class="filter-btn" data-filter="all" type="button">전체 <span class="cnt" id="countAll">30</span></button>
     <button class="filter-btn" data-filter="w1" type="button">1주차 (12/20~26)</button>
     <button class="filter-btn" data-filter="w2" type="button">2주차 (12/27~1/2)</button>
     <button class="filter-btn" data-filter="done" type="button">완료 <span class="cnt" id="countDone">0</span></button>
@@ -303,9 +335,44 @@
 </div>
 
 <script>
-/* 새 편을 추가할 때: 아래 배열 맨 끝에 항목을 붙이고 videos/EPxx_reel.mp4 를 넣으면
+/* 새 편을 추가할 때: 배열 맨 위에 오늘 올릴 편(week: 0 → '12/19 (토)' 섹션)을,
+   그 아래에 12/20~1/2 편(week: 1·2)을 두고 videos/EPxx_reel.mp4 를 넣으면
    목록·필터 개수·진행 표시·제목이 자동으로 늘어납니다. */
 const EPISODES = [
+  {
+    "num": 29,
+    "ep": "EP29",
+    "week": 0,
+    "date": "12-19 (토)",
+    "time": "오늘 업로드",
+    "axis": "차트형",
+    "topic": "2027년 결혼식 황금 주말 손 없는 날 TOP 6",
+    "character": "B4",
+    "yt_a": "2027년 결혼식, 황금 주말 TOP 6 (토요일 손 없는 날)",
+    "yt_b": "2027 결혼 날짜, 먼저 잡을 토요일 6일",
+    "ig_first": "2027년 결혼식 황금 주말 TOP 6. 주말 손 없는 날 17일 중 토요일 7일을 조건 3가지로 점수 매겼습니다. 1위는 1/16(토) 3점.",
+    "ig_caption": "2027년 결혼식 황금 주말 TOP 6. 주말 손 없는 날 17일 중 토요일 7일을 조건 3가지로 점수 매겼습니다. 1위는 1/16(토) 3점.\n\n2027년 주말 손 없는 날 17일 중 공휴일 연휴에 끼는 3일(2/6·10/9·12/26)을 빼면 14일, 그중 토요일은 7일입니다(1/16·3/27·5/15·7/3·8/21·11/6·11/27). 이 7일에 조건 3가지를 1점씩 매겼습니다 — ① 토·일 이틀 다 손 없는 날 ② 비수기(여름·겨울) ③ 공휴일과 3일 이내로 붙지 않음. 1위는 1/16(토) 3점(토·일 연속·겨울 비수기·공휴일 여유), 2위 7/3(토)·3위 8/21(토)·4위 11/6(토)이 2점, 5위 3/27(토)·6위 11/27(토)이 1점입니다. 7번째 5/15(토)는 부처님오신날(5/13)과 붙어 0점으로 제외했습니다.\n\n기준: 2027년 손 없는 날 68일 중 주말 17일. 음력·일진은 한국천문연구원 음양력 자료 기준, 재미·참고용입니다.\n\n#2027결혼 #황금주말 #손없는날 #웨딩 #결혼날짜 #결혼준비 #예비부부 #예신 #결혼택일 #백년택일",
+    "hashtags": "#2027결혼 #황금주말 #손없는날 #웨딩 #결혼날짜 #결혼준비 #예비부부 #예신 #결혼택일 #백년택일",
+    "video": "videos/EP29_reel.mp4",
+    "filename": "EP29_reel.mp4"
+  },
+  {
+    "num": 30,
+    "ep": "EP30",
+    "week": 0,
+    "date": "12-19 (토)",
+    "time": "오늘 업로드",
+    "axis": "공휴일",
+    "topic": "2027년 결혼 준비 피해야 할 3대 연휴·명절 주간",
+    "character": "B6",
+    "yt_a": "2027년 결혼 준비, 피해야 할 3대 연휴·명절 주간",
+    "yt_b": "2027 결혼식, 설·추석·성탄 연휴는 피하세요",
+    "ig_first": "2027년 결혼 준비, 피해야 할 3대 연휴·명절 주간. 설날(2/6~9), 추석(9/14~16), 성탄(12/25~27)입니다. 겹치는 주말 손 없는 날은 2/6과 12/26 두 번이에요.",
+    "ig_caption": "2027년 결혼 준비, 피해야 할 3대 연휴·명절 주간. 설날(2/6~9), 추석(9/14~16), 성탄(12/25~27)입니다. 겹치는 주말 손 없는 날은 2/6과 12/26 두 번이에요.\n\n2027년 공휴일 연휴 10개 중 결혼식 날짜로 피하는 게 좋은 명절·연말 3대 주간입니다. 설날 연휴는 2/6(토)~2/9(화) 4일로 첫날 2/6(토)이 주말 손 없는 날과 겹칩니다. 추석 연휴는 9/14(화)~9/16(목) 3일로 연휴 안에는 겹치는 손 없는 날이 없지만, 연휴 3일 뒤 9/19(일)이 손 없는 날입니다. 성탄 연휴는 12/25(토)~12/27(월) 3일로 12/26(일)이 손 없는 날과 겹칩니다. 10월에도 개천절 연휴(10/2~4)와 한글날 연휴(10/9~11)가 이어지는데 10/9(토)가 손 없는 날과 겹칩니다.\n\n기준: 2027년 공휴일은 우주항공청 「2027년 월력요항」(2026-06-29) 기준. 음력·손 없는 날은 한국천문연구원 음양력 자료 기준, 재미·참고용입니다.\n\n#2027결혼 #연휴 #명절 #손없는날 #결혼날짜 #결혼준비 #예비부부 #예신 #결혼택일 #백년택일",
+    "hashtags": "#2027결혼 #연휴 #명절 #손없는날 #결혼날짜 #결혼준비 #예비부부 #예신 #결혼택일 #백년택일",
+    "video": "videos/EP30_reel.mp4",
+    "filename": "EP30_reel.mp4"
+  },
   {
     "num": 1,
     "ep": "EP01",
@@ -862,15 +929,18 @@ function render() {
   setText('countAll', total);
   setText('countTodo', total - doneCount);
   setText('countDone', doneCount);
+  setText('countToday', EPISODES.filter(e => e.week === 0).length);
 
   const hint = document.getElementById('filterHint');
   if (hint) {
     if (currentFilter === 'todo') hint.innerHTML = '완료 체크하면 이 목록에서 바로 사라집니다. 다시 보려면 <b>완료</b> 탭.';
     else if (currentFilter === 'done') hint.innerHTML = '체크를 해제하면 다시 <b>미완료</b>로 돌아갑니다.';
+    else if (currentFilter === 'today') hint.innerHTML = '오늘(12/19) 올릴 2편입니다. 맨 위 섹션에도 함께 표시됩니다.';
     else hint.innerHTML = '완료 체크한 편은 흐리게 표시됩니다. <b>완료</b> 탭에서 모아 볼 수 있어요.';
   }
 
   const list = EPISODES.filter(e => {
+    if (currentFilter === 'today') return e.week === 0;
     if (currentFilter === 'w1') return e.week === 1;
     if (currentFilter === 'w2') return e.week === 2;
     if (currentFilter === 'todo') return !isDone(e.ep);
@@ -889,49 +959,63 @@ function render() {
     return;
   }
 
-  list.forEach(item => {
-    const done = isDone(item.ep);
-    const card = document.createElement('article');
-    card.className = 'card' + (done ? ' is-done' : '');
+  // 12/19(토) 오늘 업로드 2편을 맨 위 섹션으로, 나머지 28편은 아래 섹션으로
+  const todayList = list.filter(e => e.week === 0);
+  const restList = list.filter(e => e.week !== 0);
+  const groups = [];
+  if (todayList.length) groups.push({ title: '12/19 (토)', sub: `오늘 업로드 ${todayList.length}편`, badge: '오늘', cls: 'today', items: todayList });
+  if (restList.length) groups.push({ title: '12/20(일) ~ 1/2(토)', sub: `${restList.length}편`, badge: '', cls: '', items: restList });
 
-    card.innerHTML = `
-      <div class="meta-row">
-        <div class="meta-left">
-          <span class="ep-badge">${item.ep}</span>
-          <span>${item.date} ${item.time}</span>
-          <span class="axis-badge">${item.axis}</span>
+  groups.forEach(g => {
+    const head = document.createElement('div');
+    head.className = 'sec-head' + (g.cls ? ' ' + g.cls : '');
+    head.innerHTML = `<span class="sec-date">${g.title}</span><span class="sec-sub">${g.sub}</span>` + (g.badge ? `<span class="sec-badge">${g.badge}</span>` : '');
+    grid.appendChild(head);
+
+    g.items.forEach(item => {
+      const done = isDone(item.ep);
+      const card = document.createElement('article');
+      card.className = 'card' + (done ? ' is-done' : '');
+
+      card.innerHTML = `
+        <div class="meta-row">
+          <div class="meta-left">
+            <span class="ep-badge">${item.ep}</span>
+            <span>${item.date} ${item.time}</span>
+            <span class="axis-badge">${item.axis}</span>
+          </div>
+          <button class="done-btn ${done ? 'checked' : ''}" type="button">${done ? '올림 ✓' : '완료 체크'}</button>
         </div>
-        <button class="done-btn ${done ? 'checked' : ''}" type="button">${done ? '올림 ✓' : '완료 체크'}</button>
-      </div>
-      <h2 class="topic">${item.topic}</h2>
-      <div class="caption-box" title="눌러서 전체 보기">${item.ig_caption}</div>
-      <div class="actions">
-        <button class="btn btn-left" type="button">캡션 복사</button>
-        <a class="btn btn-right" href="${item.video}" download="${item.filename}">영상 다운</a>
-      </div>
-      <div class="yt-row">
-        <button class="yt-chip" type="button">유튜브 A: ${item.yt_a}</button>
-      </div>
-    `;
+        <h2 class="topic">${item.topic}</h2>
+        <div class="caption-box" title="눌러서 전체 보기">${item.ig_caption}</div>
+        <div class="actions">
+          <button class="btn btn-left" type="button">캡션 복사</button>
+          <a class="btn btn-right" href="${item.video}" download="${item.filename}">영상 다운</a>
+        </div>
+        <div class="yt-row">
+          <button class="yt-chip" type="button">유튜브 A: ${item.yt_a}</button>
+        </div>
+      `;
 
-    card.querySelector('.done-btn').addEventListener('click', () => toggleDone(item.ep));
-    const capBox = card.querySelector('.caption-box');
-    capBox.addEventListener('click', () => capBox.classList.toggle('expanded'));
+      card.querySelector('.done-btn').addEventListener('click', () => toggleDone(item.ep));
+      const capBox = card.querySelector('.caption-box');
+      capBox.addEventListener('click', () => capBox.classList.toggle('expanded'));
 
-    const btnLeft = card.querySelector('.btn-left');
-    btnLeft.addEventListener('click', () => copyText(item.ig_caption, btnLeft, '캡션 복사', capBox));
+      const btnLeft = card.querySelector('.btn-left');
+      btnLeft.addEventListener('click', () => copyText(item.ig_caption, btnLeft, '캡션 복사', capBox));
 
-    const btnRight = card.querySelector('.btn-right');
-    btnRight.addEventListener('click', () => {
-      const label = btnRight.textContent;
-      btnRight.textContent = '내려받는 중…';
-      setTimeout(() => { btnRight.textContent = label; }, 1600);
+      const btnRight = card.querySelector('.btn-right');
+      btnRight.addEventListener('click', () => {
+        const label = btnRight.textContent;
+        btnRight.textContent = '내려받는 중…';
+        setTimeout(() => { btnRight.textContent = label; }, 1600);
+      });
+
+      const ytChip = card.querySelector('.yt-chip');
+      ytChip.addEventListener('click', () => copyText(item.yt_a, ytChip, '유튜브 A: ' + item.yt_a, null));
+
+      grid.appendChild(card);
     });
-
-    const ytChip = card.querySelector('.yt-chip');
-    ytChip.addEventListener('click', () => copyText(item.yt_a, ytChip, '유튜브 A: ' + item.yt_a, null));
-
-    grid.appendChild(card);
   });
 }
 
