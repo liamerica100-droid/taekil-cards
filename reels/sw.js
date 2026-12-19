@@ -1,5 +1,5 @@
 /* 백년택일 릴스 28편 - 앱 셸 캐시 (영상은 캐시하지 않고 브라우저에 맡김) */
-const CACHE = 'taekil-reels-v3';
+const CACHE = 'taekil-reels-v4';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
